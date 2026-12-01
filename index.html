@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Knock It Off</title>
-  <meta name="description" content="A tiny idle game about gravity, spite, and a cat who has noticed the edge of the universe.">
+  <title>Let There Be</title>
+  <meta name="description" content="An idle game about creating the universe as the new intern, pending Management approval.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div id="app">
     <header class="top">
-      <h1>Knock It Off</h1>
-      <p class="tag">An idle game about gravity, and spite.</p>
+      <h1>Let There Be</h1>
+      <p class="tag">A creation idle game. Pending approval.</p>
     </header>
 
     <main class="grid">
       <!-- COLUMN A: the cat -->
       <section class="panel" id="colA" aria-label="The cat">
-        <h2>The Cat</h2>
+        <h2>The Intern</h2>
 
         <div class="stats">
           <div class="stat">
-            <div class="label">Things knocked off</div>
+            <div class="label">Things that exist</div>
             <div class="num" id="knocked">0</div>
             <div class="rate" id="knockRate">+0 / sec</div>
           </div>
           <div class="stat">
-            <div class="label">Treats</div>
+            <div class="label">Approval</div>
             <div class="num" id="treats">0</div>
             <div class="rate" id="treatRate">+0 / sec</div>
           </div>
@@ -36,23 +36,25 @@
         <div class="last" id="last">&nbsp;</div>
 
         <div class="actions">
-          <button class="btn big" id="knockBtn" type="button">Knock Something Off<small id="knockGain">+1</small></button>
-          <button class="btn big" id="charmBtn" type="button">Be Adorable<small id="charmGain">+1 treat</small></button>
+          <button class="btn big" id="knockBtn" type="button">Create Something<small id="knockGain">+1</small></button>
+          <button class="btn big" id="charmBtn" type="button">Impress Management<small id="charmGain">+1 approval</small></button>
         </div>
 
         <div class="slider">
-          <label for="mischief">Where do the paws go?</label>
+          <label for="mischief">Where does the effort go?</label>
           <input id="mischief" type="range" min="0" max="100" value="30">
-          <div class="ends"><span>Charm <b id="pCharm">70%</b></span><span>Mischief <b id="pMischief">30%</b></span></div>
-          <p class="hint">Charm earns treats. Mischief knocks things off. Everything you hire splits its effort between the two.</p>
+          <div class="ends"><span>Lobbying <b id="pCharm">70%</b></span><span>Creating <b id="pMischief">30%</b></span></div>
+          <p class="hint">Lobbying earns Approval. Creating makes things exist. Everything you hire splits its effort between the two.</p>
         </div>
 
         <dl class="meta">
-          <div><dt>Location</dt><dd id="phase">The Apartment</dd></div>
-          <div><dt>The human is</dt><dd id="mood">Unaware</dd></div>
-          <div><dt>Progress to The Table</dt>
+          <div><dt>Era</dt><dd id="phase">The Void</dd></div>
+          <div><dt>Management is</dt><dd id="mood">Not looking</dd></div>
+          <div><dt>Progress to the Final Report</dt>
             <dd><div class="bar"><i id="bar"></i></div></dd></div>
         </dl>
+
+        <button class="btn opp" id="oppBtn" type="button" hidden></button>
 
         <div class="console" id="console" role="log" aria-label="News"></div>
       </section>
@@ -73,7 +75,7 @@
       <section class="panel" id="colC" aria-label="Projects">
         <h2>Projects</h2>
         <div id="projects"></div>
-        <p class="empty" id="noProjects">Nothing to do yet. Knock something off.</p>
+        <p class="empty" id="noProjects">Nothing to do yet. Create something.</p>
       </section>
     </main>
 
@@ -89,19 +91,19 @@
           <span id="saveMsg" class="rate"></span>
         </div>
       </details>
-      <p class="rate">Inspired by the structure of a certain paperclip game. Written from scratch. No cats were harmed, several mugs were.</p>
+      <p class="rate">Inspired by the structure of a certain paperclip game. Written from scratch. No universes were harmed. Several were filed under "pending."</p>
     </footer>
   </div>
 
   <div id="end" class="end" hidden>
     <div class="end-card">
-      <h2>It falls.</h2>
-      <p>Somewhere far below, the universe makes a noise. A small, final noise.</p>
-      <p>The edge of the table is quiet. You sit. You groom a paw. The sun, or what's left of the idea of a sun, warms the spot where you are.</p>
-      <p>Then you notice a larger table, in the distance, with a larger shelf. On it, a very large mug.</p>
+      <h2>APPROVED.</h2>
+      <p>Management reads the Final Report. Management reads it again. Management reaches for the stamp, and brings it down.</p>
+      <p>Management smiles, which no one has ever seen before. A larger clipboard slides across the desk.</p>
+      <p>"Great work, Intern. Now: the other eleven."</p>
       <p class="stats-line" id="endStats"></p>
-      <button class="btn big" id="againBtn" type="button">Begin again, with another life</button>
-      <p class="rate">Each life makes every paw 50% stronger.</p>
+      <button class="btn big" id="againBtn" type="button">Accept the promotion</button>
+      <p class="rate">Each promotion makes everyone on staff 50% stronger.</p>
     </div>
   </div>
 

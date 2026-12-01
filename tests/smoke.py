@@ -23,17 +23,17 @@ with sync_playwright() as p:
 
     # buy kittens, then fast-forward the state to look at later visuals
     pg.click("#tiers .buy >> nth=0")
-    pg.evaluate("""() => { const S = Cat.game.S;
-      S.treats = 5e6; S.totalTreats = 5e6; S.knocked = 2e6;
-      for (const id of ['window','cafe','pigeon','station','tabby']) S.bought[id] = 1;
-      S.owned = {kitten: 12, tom: 8, cafe: 5, pigeon: 4, station: 3, tabby: 2}; }""")
+    pg.evaluate("""() => { const S = Game.game.S;
+      S.treats = 5e9; S.totalTreats = 5e6; S.knocked = 2e6;
+      for (const id of ['atoms','stars','planets','lifereq','civreq','deityreq','multireq']) S.bought[id] = 1;
+      S.owned = {quark: 12, atom: 8, star: 5, planet: 4, life: 3, civ: 2, deity: 2, multi: 1}; }""")
     pg.wait_for_timeout(2500)
     pg.screenshot(path=str(out / "2-mid.png"), full_page=True)
 
-    pg.evaluate("() => { Cat.game.S.bought.table = 1; Cat.game.S.finale = true; Cat.hooks.finale(); }")
-    pg.wait_for_timeout(7500)
+    pg.evaluate("() => { Game.game.S.bought.final = 1; Game.game.S.finale = true; Game.hooks.finale(); }")
+    pg.wait_for_timeout(5000)
     pg.screenshot(path=str(out / "3-finale.png"))
-    pg.wait_for_timeout(6500)
+    pg.wait_for_timeout(9500)
     visible = pg.evaluate("() => !document.getElementById('end').hidden")
     pg.screenshot(path=str(out / "4-end.png"))
     print("end screen visible:", visible)
