@@ -10,7 +10,7 @@ wander around (own 5, see 3).
 ## Play
 
 Open `index.html` in a browser. No build step, no dependencies.
-If this repo has GitHub Pages turned on, the included workflow deploys it for you.
+To host it: repo Settings → Pages → "Deploy from a branch" → `main` / `(root)`.
 
 ## How it works
 
